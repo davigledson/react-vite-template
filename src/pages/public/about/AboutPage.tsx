@@ -1,4 +1,4 @@
-import { TechStack } from './components/tech-stack'
+import { TechStack } from './components/TechStack'
 
 export function AboutPage() {
   return (

@@ -1,18 +1,20 @@
 import { createBrowserRouter } from 'react-router'
 
-import { AdminLayout } from '@/layouts/admin-layout'
-import { AuthLayout } from '@/layouts/auth-layout'
-import { PublicLayout } from '@/layouts/public-layout'
-import { UserLayout } from '@/layouts/user-layout'
-import { requireAdmin, requireAuth } from '@/lib/auth'
-import { ErrorPage } from '@/pages/error/ErrorPage'
+import { AdminLayout } from '@/layouts/AdminLayout'
+import { AuthLayout } from '@/layouts/AuthLayout'
+import { PublicLayout } from '@/layouts/PublicLayout'
+import { UserLayout } from '@/layouts/UserLayout'
+import { requireAdmin, requireAuth } from '@/services/auth.service'
 import { AdminDashboardPage } from '@/pages/admin/dashboard/AdminDashboardPage'
 import { UsersPage } from '@/pages/admin/users/UsersPage'
 import { LoginPage } from '@/pages/auth/login/LoginPage'
+import { ErrorPage } from '@/pages/error/ErrorPage'
 import { AboutPage } from '@/pages/public/about/AboutPage'
 import { HomePage } from '@/pages/public/home/HomePage'
 import { ProfilePage } from '@/pages/user/profile/ProfilePage'
 import { SettingsPage } from '@/pages/user/settings/SettingsPage'
+import { ProtectedRoute } from '@/routes/ProtectedRoute'
+import { PublicRoute } from '@/routes/PublicRoute'
 
 export const router = createBrowserRouter([
   {
@@ -30,13 +32,21 @@ export const router = createBrowserRouter([
       {
         path: '/login',
         id: 'auth',
-        Component: AuthLayout,
+        element: (
+          <PublicRoute>
+            <AuthLayout />
+          </PublicRoute>
+        ),
         children: [{ index: true, Component: LoginPage }],
       },
       {
         path: '/user',
         id: 'user',
-        Component: UserLayout,
+        element: (
+          <ProtectedRoute>
+            <UserLayout />
+          </ProtectedRoute>
+        ),
         loader: requireAuth,
         children: [
           { index: true, Component: ProfilePage },
@@ -46,7 +56,11 @@ export const router = createBrowserRouter([
       {
         path: '/admin',
         id: 'admin',
-        Component: AdminLayout,
+        element: (
+          <ProtectedRoute role="admin">
+            <AdminLayout />
+          </ProtectedRoute>
+        ),
         loader: requireAdmin,
         children: [
           { index: true, Component: AdminDashboardPage },

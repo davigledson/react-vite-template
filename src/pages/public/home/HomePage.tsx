@@ -1,7 +1,7 @@
-import { usePosts } from '@/hooks/use-posts'
+import { usePosts } from '@/hooks/usePosts'
 
-import { PostCard } from './components/post-card'
-import { ToolsGrid } from './components/tools-grid'
+import { PostCard } from './components/PostCard'
+import { ToolsGrid } from './components/ToolsGrid'
 
 export function HomePage() {
   const { data: posts, isPending, isError, error } = usePosts()
@@ -10,7 +10,7 @@ export function HomePage() {
     <div className="space-y-10">
       <section>
         <h1 className="mb-1 text-3xl font-bold tracking-tight">Home</h1>
-        <p className="max-w-prose text-zinc-600">
+        <p className="max-w-prose text-zinc-600 dark:text-zinc-300">
           Template de frontend com React 19, TypeScript e Vite. Abaixo estão as ferramentas
           incluídas e um exemplo ao vivo consumindo uma API.
         </p>
@@ -25,14 +25,17 @@ export function HomePage() {
         {isPending && (
           <div aria-busy="true" className="space-y-3">
             {Array.from({ length: 5 }).map((_, index) => (
-              <div key={index} className="h-20 animate-pulse rounded-lg bg-zinc-200" />
+              <div
+                key={index}
+                className="h-20 animate-pulse rounded-lg bg-zinc-200 dark:bg-zinc-700"
+              />
             ))}
           </div>
         )}
         {isError && (
           <p
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+            className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300"
           >
             Erro ao carregar os posts: {error.message}
           </p>

@@ -1,17 +1,30 @@
-import { AtSign, Bell, Brush, Globe, RefreshCw, Route, Sparkles, Wind } from 'lucide-react'
+import {
+  AtSign,
+  Bell,
+  Brush,
+  FileDown,
+  Globe,
+  LineChart,
+  Moon,
+  RefreshCw,
+  Route,
+  ShieldCheck,
+  Sparkles,
+  Wind,
+} from 'lucide-react'
 
-import { ToolCard } from './tool-card'
+import { ToolCard } from './ToolCard'
 
 const tools = [
   {
     icon: Wind,
     name: 'Tailwind CSS v4',
-    description: 'Classes utilitárias com plugin nativo do Vite.',
+    description: 'Classes utilitárias com plugin nativo do Vite e modo escuro.',
   },
   {
     icon: Route,
     name: 'React Router v7',
-    description: 'Rotas em data mode com createBrowserRouter e errorElement.',
+    description: 'Data mode com áreas públicas e protegidas por loader.',
   },
   {
     icon: RefreshCw,
@@ -22,6 +35,26 @@ const tools = [
     icon: Globe,
     name: 'Axios + Services',
     description: 'Cliente HTTP com instância em lib/api.ts e serviços em services/.',
+  },
+  {
+    icon: ShieldCheck,
+    name: 'AuthContext',
+    description: 'Sessão reativa com useAuth, useLogin e useLogout.',
+  },
+  {
+    icon: Moon,
+    name: 'Modo escuro',
+    description: 'ThemeContext com persistência no localStorage.',
+  },
+  {
+    icon: LineChart,
+    name: 'Recharts',
+    description: 'Gráficos no dashboard admin (área e barras).',
+  },
+  {
+    icon: FileDown,
+    name: '@react-pdf/renderer',
+    description: 'Geração de PDFs direto no cliente.',
   },
   {
     icon: Brush,

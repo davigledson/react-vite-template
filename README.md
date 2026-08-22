@@ -1,19 +1,64 @@
-# React + TypeScript + Vite
+# React + TypeScript + Vite Template
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Template de frontend com React 19, TypeScript, Vite e ferramentas prontas para produção.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [React 19](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
+- [Vite 8](https://vite.dev) com HMR
+- [Tailwind CSS v4](https://tailwindcss.com) via plugin nativo do Vite
+- [React Router v7](https://reactrouter.com) em data mode (`createBrowserRouter`)
+- [TanStack Query v5](https://tanstack.com/query) para estado assíncrono/servidor
+- [Axios](https://axios-http.com) com instância configurada
+- [ESLint](https://eslint.org) + [Prettier](https://prettier.io)
 
-## React Compiler
+## Scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run dev           # servidor de desenvolvimento
+npm run build         # type-check + build de produção
+npm run lint          # ESLint
+npm run format        # formata com Prettier
+npm run format:check  # verifica formatação (CI)
+npm run preview       # serve o build de produção
+```
+
+## Path alias
+
+O alias `@/` aponta para `src/`:
+
+```ts
+import { api } from '@/lib/api'
+```
+
+Configurado em `vite.config.ts` e `tsconfig.app.json`.
+
+## Variáveis de ambiente
+
+Copie `.env.example` para `.env` e ajuste conforme necessário:
+
+```
+VITE_API_URL=https://jsonplaceholder.typicode.com
+```
+
+Variáveis precisam do prefixo `VITE_` e são tipadas em `src/vite-env.d.ts`.
+
+## Estrutura
+
+```
+src/
+├── components/   # componentes reutilizáveis (layouts, UI)
+├── hooks/        # hooks customizados (ex.: usePosts)
+├── lib/          # infraestrutura (api.ts, query-client.ts)
+├── pages/        # páginas das rotas
+├── main.tsx      # entrypoint (providers)
+├── router.tsx    # definição de rotas
+└── index.css     # Tailwind
+```
 
 ## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Para aplicações em produção, habilite regras com type-aware linting:
 
 ```js
 export default defineConfig([
@@ -21,55 +66,15 @@ export default defineConfig([
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
       tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
+      // ou tseslint.configs.strictTypeChecked para mais rigor
     ],
     languageOptions: {
       parserOptions: {
         project: ['./tsconfig.node.json', './tsconfig.app.json'],
         tsconfigRootDir: import.meta.dirname,
       },
-      // other options...
     },
   },
 ])
-
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
 ```

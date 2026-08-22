@@ -1,5 +1,7 @@
 import { usePosts } from '@/hooks/use-posts'
 
+import { PostCard } from './components/post-card'
+
 export function HomePage() {
   const { data: posts, isPending, isError, error } = usePosts()
 
@@ -32,10 +34,7 @@ export function HomePage() {
       </p>
       <ul className="space-y-3">
         {posts.map((post) => (
-          <li key={post.id} className="rounded-lg border border-zinc-200 bg-white p-4">
-            <h2 className="font-semibold capitalize">{post.title}</h2>
-            <p className="mt-1 line-clamp-2 text-sm text-zinc-600">{post.body}</p>
-          </li>
+          <PostCard key={post.id} post={post} />
         ))}
       </ul>
     </section>

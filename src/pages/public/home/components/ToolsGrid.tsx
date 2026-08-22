@@ -3,8 +3,10 @@ import {
   Bell,
   Brush,
   FileDown,
+  FormInput,
   Globe,
   LineChart,
+  ListChecks,
   Moon,
   RefreshCw,
   Route,
@@ -55,6 +57,16 @@ const tools = [
     icon: FileDown,
     name: '@react-pdf/renderer',
     description: 'Geração de PDFs direto no cliente.',
+  },
+  {
+    icon: FormInput,
+    name: 'React Hook Form',
+    description: 'Formulários performáticos (demo em /admin/posts/new).',
+  },
+  {
+    icon: ListChecks,
+    name: 'Zod',
+    description: 'Validação por schema integrada ao react-hook-form.',
   },
   {
     icon: Brush,

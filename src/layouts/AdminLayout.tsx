@@ -7,6 +7,7 @@ import { useLogout } from '@/hooks/useLogout'
 
 const items = [
   { label: 'Dashboard', to: '/admin' },
+  { label: 'Posts', to: '/admin/posts' },
   { label: 'Usuários', to: '/admin/users' },
 ]
 

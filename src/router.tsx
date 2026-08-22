@@ -6,6 +6,9 @@ import { PublicLayout } from '@/layouts/PublicLayout'
 import { UserLayout } from '@/layouts/UserLayout'
 import { requireAdmin, requireAuth } from '@/services/auth.service'
 import { AdminDashboardPage } from '@/pages/admin/dashboard/AdminDashboardPage'
+import { PostCreatePage } from '@/pages/admin/posts/PostCreatePage'
+import { PostEditPage } from '@/pages/admin/posts/PostEditPage'
+import { PostsPage } from '@/pages/admin/posts/PostsPage'
 import { UsersPage } from '@/pages/admin/users/UsersPage'
 import { LoginPage } from '@/pages/auth/login/LoginPage'
 import { ErrorPage } from '@/pages/error/ErrorPage'
@@ -64,6 +67,9 @@ export const router = createBrowserRouter([
         loader: requireAdmin,
         children: [
           { index: true, Component: AdminDashboardPage },
+          { path: 'posts', Component: PostsPage },
+          { path: 'posts/new', Component: PostCreatePage },
+          { path: 'posts/:id/edit', Component: PostEditPage },
           { path: 'users', Component: UsersPage },
         ],
       },

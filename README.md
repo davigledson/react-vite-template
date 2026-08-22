@@ -12,6 +12,7 @@ Template de frontend com React 19, TypeScript, Vite e ferramentas prontas para p
 - [Axios](https://axios-http.com) com instância configurada e camada de services
 - [Recharts](https://recharts.org) para gráficos (demo no dashboard admin)
 - [@react-pdf/renderer](https://react-pdf.org) para geração de PDFs no cliente
+- [React Hook Form](https://react-hook-form.com) + [Zod](https://zod.dev) para formulários com validação por schema
 - [Lucide React](https://lucide.dev) para ícones
 - [React Hot Toast](https://react-hot-toast.com) para notificações
 - Context API: `AuthContext` (sessão) e `ThemeContext` (tema claro/escuro)
@@ -86,6 +87,16 @@ src/
 
 Alternável pelo botão na navbar/painéis. Implementado com classe `.dark` no `<html>`
 via `@custom-variant` do Tailwind v4 e persistência no localStorage (`ThemeContext`).
+
+## Exemplo de CRUD
+
+- O módulo `src/pages/admin/posts/` é autocontido: a tabela genérica (`Table`) e as
+  primitivas de formulário (`Form`, com `Input`/`Textarea` prontas para react-hook-form)
+  vivem em seu `components/`
+- Fluxo completo contra a JSONPlaceholder:
+  - `/admin/posts` — listagem com a tabela
+  - `/admin/posts/new` — criação (react-hook-form + zod)
+  - `/admin/posts/:id/edit` — edição com dados pré-carregados
 
 ## Expanding the ESLint configuration
 

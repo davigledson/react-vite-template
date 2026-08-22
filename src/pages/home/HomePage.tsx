@@ -1,42 +1,48 @@
 import { usePosts } from '@/hooks/use-posts'
 
 import { PostCard } from './components/post-card'
+import { ToolsGrid } from './components/tools-grid'
 
 export function HomePage() {
   const { data: posts, isPending, isError, error } = usePosts()
 
-  if (isPending) {
-    return (
-      <div aria-busy="true" className="space-y-3">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <div key={index} className="h-20 animate-pulse rounded-lg bg-zinc-200" />
-        ))}
-      </div>
-    )
-  }
-
-  if (isError) {
-    return (
-      <p
-        role="alert"
-        className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
-      >
-        Erro ao carregar os posts: {error.message}
-      </p>
-    )
-  }
-
   return (
-    <section>
-      <h1 className="mb-1 text-2xl font-bold tracking-tight">Posts</h1>
-      <p className="mb-6 text-sm text-zinc-500">
-        Buscados com TanStack Query + Axios (jsonplaceholder.typicode.com)
-      </p>
-      <ul className="space-y-3">
-        {posts.map((post) => (
-          <PostCard key={post.id} post={post} />
-        ))}
-      </ul>
-    </section>
+    <div className="space-y-10">
+      <section>
+        <h1 className="mb-1 text-3xl font-bold tracking-tight">Home</h1>
+        <p className="max-w-prose text-zinc-600">
+          Template de frontend com React 19, TypeScript e Vite. Abaixo estão as ferramentas
+          incluídas e um exemplo ao vivo consumindo uma API.
+        </p>
+      </section>
+
+      <ToolsGrid />
+
+      <section>
+        <h2 className="mb-4 text-lg font-semibold tracking-tight">
+          Demo: TanStack Query + Axios + Services
+        </h2>
+        {isPending && (
+          <div aria-busy="true" className="space-y-3">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <div key={index} className="h-20 animate-pulse rounded-lg bg-zinc-200" />
+            ))}
+          </div>
+        )}
+        {isError && (
+          <p
+            role="alert"
+            className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+          >
+            Erro ao carregar os posts: {error.message}
+          </p>
+        )}
+        <ul className="space-y-3">
+          {posts?.map((post) => (
+            <PostCard key={post.id} post={post} />
+          ))}
+        </ul>
+      </section>
+    </div>
   )
 }

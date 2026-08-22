@@ -47,10 +47,11 @@ Variáveis precisam do prefixo `VITE_` e são tipadas em `src/vite-env.d.ts`.
 
 ```
 src/
-├── components/   # componentes reutilizáveis (layouts, UI)
+├── components/   # componentes globais (navbar, footer) + shared/ para compartilhados
 ├── hooks/        # hooks customizados (ex.: usePosts)
 ├── lib/          # infraestrutura (api.ts, query-client.ts)
-├── pages/        # páginas das rotas
+├── pages/        # páginas das rotas (cada pasta com seus components/)
+├── services/     # camada de acesso ao backend (ex.: posts-service.ts)
 ├── main.tsx      # entrypoint (providers)
 ├── router.tsx    # definição de rotas
 └── index.css     # Tailwind

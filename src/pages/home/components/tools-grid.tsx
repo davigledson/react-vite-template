@@ -1,0 +1,59 @@
+import { AtSign, Bell, Brush, Globe, RefreshCw, Route, Sparkles, Wind } from 'lucide-react'
+
+import { ToolCard } from './tool-card'
+
+const tools = [
+  {
+    icon: Wind,
+    name: 'Tailwind CSS v4',
+    description: 'Classes utilitárias com plugin nativo do Vite.',
+  },
+  {
+    icon: Route,
+    name: 'React Router v7',
+    description: 'Rotas em data mode com createBrowserRouter e errorElement.',
+  },
+  {
+    icon: RefreshCw,
+    name: 'TanStack Query v5',
+    description: 'Cache e sincronização de dados do servidor (demo abaixo).',
+  },
+  {
+    icon: Globe,
+    name: 'Axios + Services',
+    description: 'Cliente HTTP com instância em lib/api.ts e serviços em services/.',
+  },
+  {
+    icon: Brush,
+    name: 'Prettier',
+    description: 'Formatação automática com npm run format.',
+  },
+  {
+    icon: AtSign,
+    name: 'Alias @/',
+    description: 'Imports limpos apontando para src/.',
+  },
+  {
+    icon: Sparkles,
+    name: 'Lucide React',
+    description: 'Ícones SVG tree-shakeable (os cards usam).',
+  },
+  {
+    icon: Bell,
+    name: 'React Hot Toast',
+    description: 'Notificações globais com toast.success() / toast.error().',
+  },
+]
+
+export function ToolsGrid() {
+  return (
+    <section>
+      <h2 className="mb-4 text-lg font-semibold tracking-tight">Ferramentas incluídas</h2>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {tools.map(({ icon, name, description }) => (
+          <ToolCard key={name} icon={icon} name={name} description={description} />
+        ))}
+      </div>
+    </section>
+  )
+}

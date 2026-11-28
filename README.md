@@ -35,6 +35,7 @@ npm run test:watch    # Vitest em watch
 npm run test:coverage # Vitest com cobertura
 npm run check         # typecheck + lint + formatação + testes
 npm run check:full    # check + build
+npm run rename <nome> # renomeia o projeto a partir do template
 npm run preview       # serve o build de produção
 ```
 
@@ -57,12 +58,16 @@ Copie `.env.example` para `.env`:
 ```
 VITE_API_URL=https://jsonplaceholder.typicode.com
 VITE_API_TIMEOUT=10000
+# VITE_BASE_PATH=/app/   # deploy em subpasta
 ```
 
 - Variáveis precisam do prefixo `VITE_` e são tipadas em `src/vite-env.d.ts`.
 - `src/lib/env.ts` valida tudo com Zod no boot. Sem `VITE_API_URL` em
   desenvolvimento, cai no fallback do JSONPlaceholder com aviso no console; em
-  produção o app falha na inicialização em vez de apontar para o lugar errado.
+  produção o build falha antes de gerar `dist/` em vez de apontar para o lugar
+  errado.
+- `VITE_BASE_PATH` é lida no build e usada como `base` do Vite e `basename` do
+  Router. Veja `docs/deploy.md`.
 
 ## Estrutura
 
@@ -184,3 +189,27 @@ mantida pelo `ThemeProvider`, com persistência em `localStorage`. A chave fica 
   `aria-expanded`/`aria-controls`.
 - `ThemeToggle` usa `aria-pressed`.
 - Formulários têm `label` associado e `aria-invalid` nos campos com erro.
+
+## Renomear o template
+
+Para começar um projeto novo a partir do template:
+
+```bash
+npm run rename "Meu App"            # aplica
+npm run rename "Meu App" -- --dry-run  # só mostra o que mudaria
+```
+
+O script deriva o slug (`meu-app`) e atualiza `package.json`,
+`package-lock.json`, o `<title>` e a chave de tema em `index.html`,
+`appConfig.name`/`storageKeys` em `src/config/app.ts` e o título de
+`README.md`/`AGENTS.md`. Ele não mexe em git, `.env` nem favicon.
+
+## Deploy
+
+Build estático em `dist/` com fallback de SPA (`public/_redirects` e
+`vercel.json`). Subpasta via `VITE_BASE_PATH`. Passo a passo, cache e checklist
+em [`docs/deploy.md`](./docs/deploy.md).
+
+## Licença
+
+[MIT](./LICENSE).

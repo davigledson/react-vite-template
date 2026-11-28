@@ -10,6 +10,7 @@ Vale para pessoas e agentes. É curto e verificável; o "porquê" está no READM
   Details (RFC 9457).
 - Escopo: template reutilizável — área pública, login demo, área do usuário e
   admin com CRUD de exemplo.
+- Deploy estático (fallback de SPA e subpasta) em `docs/deploy.md`.
 
 ## Antes de começar
 
@@ -21,16 +22,17 @@ Vale para pessoas e agentes. É curto e verificável; o "porquê" está no READM
 
 ## Comandos
 
-| Comando                                     | O que faz                              |
-| ------------------------------------------- | -------------------------------------- |
-| `npm run dev`                               | Vite em `http://localhost:3010`        |
-| `npm run build`                             | type-check + build de produção         |
-| `npm run typecheck`                         | `tsc -b`                               |
-| `npm run lint` / `lint:fix`                 | ESLint                                 |
-| `npm run format` / `format:check`           | Prettier                               |
-| `npm test` / `test:watch` / `test:coverage` | Vitest                                 |
-| `npm run check`                             | typecheck + lint + formatação + testes |
-| `npm run check:full`                        | check + build                          |
+| Comando                                     | O que faz                               |
+| ------------------------------------------- | --------------------------------------- |
+| `npm run dev`                               | Vite em `http://localhost:3010`         |
+| `npm run build`                             | type-check + build de produção          |
+| `npm run typecheck`                         | `tsc -b`                                |
+| `npm run lint` / `lint:fix`                 | ESLint                                  |
+| `npm run format` / `format:check`           | Prettier                                |
+| `npm test` / `test:watch` / `test:coverage` | Vitest                                  |
+| `npm run check`                             | typecheck + lint + formatação + testes  |
+| `npm run check:full`                        | check + build                           |
+| `npm run rename "<nome>"`                   | renomeia o projeto (use `-- --dry-run`) |
 
 ## Mapa
 
@@ -147,7 +149,10 @@ remoção de arquivo grande.
 - MSW 3 usa `onUnhandledFrame` (não `onUnhandledRequest`).
 - `vitest.config.ts` importa `./vite.config.ts` com extensão.
 - `import.meta.env` é substituído em build; não existe leitura de env em runtime.
+- Build de produção exige `VITE_API_URL`; sem ela o Vite falha antes do `dist/`.
 - jsdom não tem `matchMedia`; mocke só se o teste tocar no tema.
 - StrictMode roda efeitos duas vezes em dev; não "conserte" isso com `ref`.
 - `recharts` está no chunk lazy do dashboard; não importe gráfico em página
   pública.
+- Ao renomear, a chave de tema muda em `config/app.ts` **e** no inline do
+  `index.html`; use `npm run rename` em vez de editar à mão.

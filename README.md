@@ -30,6 +30,11 @@ npm run lint          # ESLint
 npm run lint:fix      # ESLint com --fix
 npm run format        # formata com Prettier
 npm run format:check  # verifica formatação (CI)
+npm run test          # Vitest (uma execução)
+npm run test:watch    # Vitest em watch
+npm run test:coverage # Vitest com cobertura
+npm run check         # typecheck + lint + formatação + testes
+npm run check:full    # check + build
 npm run preview       # serve o build de produção
 ```
 
@@ -138,6 +143,28 @@ sessão.
 - Queries passam o `AbortSignal` do TanStack Query para cancelar requisições
   obsoletas.
 - `queryKeys` centraliza as chaves de cache em `src/lib/query-keys.ts`.
+
+## Testes
+
+- Stack: [Vitest](https://vitest.dev) + jsdom + [Testing Library](https://testing-library.com)
+  - [MSW](https://mswjs.io).
+- Configuração em `vitest.config.ts`; setup em `src/test/setup.ts`.
+- MSW roda com `onUnhandledFrame: 'error'`: teste que chamar uma URL não mockada
+  falha em vez de bater na rede. Handlers padrão em `src/test/msw/handlers.ts` e
+  `server.use(...)` para sobrescrever por teste.
+- `src/test/render.tsx` expõe `renderWithProviders` (QueryClient novo +
+  MemoryRouter) para testar páginas.
+- Exemplos incluídos:
+  - `src/routes/guards.test.ts` — redirects de `requireAuth`/`requireAdmin`
+  - `src/features/auth/session.test.ts` — storage corrompido e indisponível
+  - `src/features/posts/usePosts.test.tsx` — sucesso e erro normalizado em `ApiError`
+  - `src/pages/admin/posts/PostsPage.test.tsx` — tabela, vazio e erro com retry
+- Regra: fluxo novo ganha teste; página nova copia o modelo de
+  `PostsPage.test.tsx`.
+
+O CI (`.github/workflows/ci.yml`) roda `typecheck`, `lint`, `format:check`,
+`test` e `build` em push para `main` e em pull request. Localmente, o comando
+equivalente é `npm run check` (ou `npm run check:full` para incluir o build).
 
 ## Modo escuro
 

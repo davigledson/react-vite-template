@@ -67,7 +67,9 @@ feature dona do conceito.
 ## Regras que não se negociam
 
 1. `strict` fica ligado; sem `any` novo (use `unknown` e narrow).
-2. `features/<x>` não importa `pages` nem outra feature.
+2. `features/<x>` não importa `pages` nem outra feature; o ESLint barra via
+   `import-x/no-restricted-paths` (ao criar uma feature, adicione a zona dela em
+   `eslint.config.js`).
 3. Página é `export default` (o `lazyPage` depende disso); componente tem export
    nomeado.
 4. Arquivos: componente `PascalCase.tsx`, hook `useX.ts`, service

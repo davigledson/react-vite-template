@@ -114,12 +114,14 @@ sessão.
 1. Crie `src/features/<nome>/<nome>.service.ts` com as chamadas de API.
 2. Crie os hooks do TanStack Query em `src/features/<nome>/` usando
    `queryKeys` de `src/lib/query-keys.ts` (adicione a chave lá).
-3. Crie a página em `src/pages/<area>/<nome>/` e os componentes específicos em
+3. Adicione a zona da nova feature em `eslint.config.js` (a regra de dependência
+   é executada pelo ESLint).
+4. Crie a página em `src/pages/<area>/<nome>/` e os componentes específicos em
    `pages/<area>/<nome>/components/`.
-4. Registre a rota em `src/app/router.tsx` com `lazyPage(...)` e
+5. Registre a rota em `src/app/router.tsx` com `lazyPage(...)` e
    `handle: { title: '...' }`.
-5. Se precisar de item de menu, adicione em `src/config/navigation.ts`.
-6. Se a rota for protegida, use `loader: requireAuth`/`requireAdmin` e o
+6. Se precisar de item de menu, adicione em `src/config/navigation.ts`.
+7. Se a rota for protegida, use `loader: requireAuth`/`requireAdmin` e o
    `<ProtectedRoute>` com o papel exigido.
 
 ## Autenticação

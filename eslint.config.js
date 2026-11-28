@@ -23,6 +23,11 @@ export default defineConfig([
   {
     files: ['**/*.{ts,tsx}'],
     plugins: { 'import-x': importX },
+    settings: {
+      'import-x/resolver': {
+        typescript: { project: './tsconfig.app.json' },
+      },
+    },
     rules: {
       'import-x/order': [
         'error',
@@ -35,6 +40,70 @@ export default defineConfig([
         },
       ],
       'import-x/newline-after-import': 'error',
+      'import-x/no-cycle': ['error', { ignoreExternal: true }],
+      // Tabela de dependência do AGENTS.md, executável.
+      'import-x/no-restricted-paths': [
+        'error',
+        {
+          zones: [
+            {
+              target: './src/features',
+              from: './src/pages',
+              message: 'features não importa pages: a página é a camada de composição.',
+            },
+            {
+              target: './src/features/auth',
+              from: './src/features',
+              except: ['./auth'],
+              message: 'features/auth não importa outra feature.',
+            },
+            {
+              target: './src/features/posts',
+              from: './src/features',
+              except: ['./posts'],
+              message: 'features/posts não importa outra feature.',
+            },
+            {
+              target: './src/components/ui',
+              from: ['./src/features', './src/pages'],
+              message: 'components/ui não conhece domínio.',
+            },
+            {
+              target: './src/components/layout',
+              from: './src/features',
+              except: ['./auth'],
+              message: 'components/layout só pode importar features/auth.',
+            },
+            {
+              target: './src/lib',
+              from: ['./src/features', './src/pages', './src/components'],
+              message: 'lib é infraestrutura genérica, sem domínio nem UI.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'axios',
+              message: 'Use @/lib/api: o axios fica isolado em src/lib/api.ts.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/lib/api.ts'],
+    rules: {
+      'no-restricted-imports': 'off',
     },
   },
 ])

@@ -10,7 +10,8 @@ Vale para pessoas e agentes. É curto e verificável; o "porquê" está no READM
   Details (RFC 9457).
 - Escopo: template reutilizável — área pública, login real, área do usuário e
   admin com CRUD de exemplo.
-- Deploy estático (fallback de SPA e subpasta) em `docs/deploy.md`.
+- Deploy estático (fallback de SPA e subpasta) e imagem Docker com nginx em
+  `docs/deploy.md`.
 
 ## Antes de começar
 
@@ -22,19 +23,20 @@ Vale para pessoas e agentes. É curto e verificável; o "porquê" está no READM
 
 ## Comandos
 
-| Comando                                     | O que faz                               |
-| ------------------------------------------- | --------------------------------------- |
-| `npm run dev`                               | Vite em `http://localhost:3010`         |
-| `npm run build`                             | type-check + build de produção          |
-| `npm run typecheck`                         | `tsc -b`                                |
-| `npm run lint` / `lint:fix`                 | ESLint                                  |
-| `npm run format` / `format:check`           | Prettier                                |
-| `npm test` / `test:watch` / `test:coverage` | Vitest                                  |
-| `npm run test:loop -- <arquivo>`            | testes relacionados, saída mínima       |
-| `npm run check`                             | typecheck + lint + formatação + testes  |
-| `npm run check:full`                        | check + build                           |
-| `npm run module <nome> [area]`              | esqueleto de feature e página           |
-| `npm run rename "<nome>"`                   | renomeia o projeto (use `-- --dry-run`) |
+| Comando                                                    | O que faz                               |
+| ---------------------------------------------------------- | --------------------------------------- |
+| `npm run dev`                                              | Vite em `http://localhost:3010`         |
+| `npm run build`                                            | type-check + build de produção          |
+| `npm run typecheck`                                        | `tsc -b`                                |
+| `npm run lint` / `lint:fix`                                | ESLint                                  |
+| `npm run format` / `format:check`                          | Prettier                                |
+| `npm test` / `test:watch` / `test:coverage`                | Vitest                                  |
+| `npm run test:loop -- <arquivo>`                           | testes relacionados, saída mínima       |
+| `npm run check`                                            | typecheck + lint + formatação + testes  |
+| `npm run check:full`                                       | check + build                           |
+| `docker build --build-arg VITE_API_URL=... -t app-front .` | imagem de produção (nginx `:8080`)      |
+| `npm run module <nome> [area]`                             | esqueleto de feature e página           |
+| `npm run rename "<nome>"`                                  | renomeia o projeto (use `-- --dry-run`) |
 
 ## Mapa
 

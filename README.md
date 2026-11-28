@@ -285,8 +285,10 @@ O script deriva o slug (`meu-app`) e atualiza `package.json`,
 ## Deploy
 
 Build estático em `dist/` com fallback de SPA (`public/_redirects` e
-`vercel.json`). Subpasta via `VITE_BASE_PATH`. Passo a passo, cache e checklist
-em [`docs/deploy.md`](./docs/deploy.md).
+`vercel.json`), ou imagem Docker com nginx sem privilégios (`Dockerfile` e
+`docker/nginx.conf`, servindo em `:8080`). Subpasta via `VITE_BASE_PATH`. Passo
+a passo, proxy same-origin, cache e checklist em
+[`docs/deploy.md`](./docs/deploy.md).
 
 ## Licença
 

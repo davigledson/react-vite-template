@@ -1,5 +1,10 @@
-import { appConfig } from '@/config/app'
-
+/**
+ * Sessão do usuário em memória.
+ *
+ * O papel aqui é apenas conveniência de UI (guards de rota). A autorização
+ * real é sempre do servidor; o access token fica em `token.ts` e o refresh no
+ * cookie HttpOnly.
+ */
 export type UserRole = 'admin' | 'user'
 
 export interface SessionUser {
@@ -7,38 +12,6 @@ export interface SessionUser {
   role: UserRole
 }
 
-function getStorage(): Storage | null {
-  try {
-    return window.localStorage
-  } catch {
-    return null
-  }
-}
-
-function isUserRole(value: unknown): value is UserRole {
+export function isUserRole(value: unknown): value is UserRole {
   return value === 'admin' || value === 'user'
-}
-
-export function getSession(): SessionUser | null {
-  const storage = getStorage()
-  if (!storage) return null
-
-  const raw = storage.getItem(appConfig.storageKeys.session)
-  if (!raw) return null
-
-  try {
-    const parsed = JSON.parse(raw) as Partial<SessionUser>
-    if (typeof parsed.name !== 'string' || !isUserRole(parsed.role)) return null
-    return { name: parsed.name, role: parsed.role }
-  } catch {
-    return null
-  }
-}
-
-export function saveSession(user: SessionUser): void {
-  getStorage()?.setItem(appConfig.storageKeys.session, JSON.stringify(user))
-}
-
-export function clearSession(): void {
-  getStorage()?.removeItem(appConfig.storageKeys.session)
 }

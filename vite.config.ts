@@ -55,6 +55,14 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       port: 3010,
+      // Mesmo host no navegador: cookie same-site e sem CORS no dev.
+      // A API do backend roda em 8080 por padrão (just dev).
+      proxy: {
+        '/api': {
+          target: 'http://127.0.0.1:8080',
+          changeOrigin: false,
+        },
+      },
     },
     resolve: {
       alias: {

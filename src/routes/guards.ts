@@ -1,20 +1,23 @@
 import { redirect } from 'react-router'
 
-import { getSession } from '@/features/auth/session'
 import type { SessionUser } from '@/features/auth/session'
+import { ensureSession } from '@/features/auth/session-store'
 
 /**
  * Guard de rota do lado do cliente. Não substitui a autorização no servidor:
- * a API deve validar o token e as permissões em toda requisição.
+ * a API valida token e permissões em toda requisição.
+ *
+ * Se não houver usuário em memória, tenta recuperar a sessão pelo cookie
+ * HttpOnly antes de mandar para o login.
  */
-export function requireAuth(): SessionUser {
-  const user = getSession()
+export async function requireAuth(): Promise<SessionUser> {
+  const user = await ensureSession(true)
   if (!user) throw redirect('/login')
   return user
 }
 
-export function requireAdmin(): SessionUser {
-  const user = requireAuth()
+export async function requireAdmin(): Promise<SessionUser> {
+  const user = await requireAuth()
   if (user.role !== 'admin') throw redirect('/user')
   return user
 }

@@ -83,7 +83,22 @@ server {
 - Copie `dist/index.html` para `dist/404.html` (fallback do Pages).
 - Não há automação no CI para isso neste template.
 
-## 4. Cache
+## 4. Preview por PR
+
+Preview por PR não é biblioteca: é recurso do host.
+
+- **Vercel / Netlify / Cloudflare Pages**: ao conectar o repositório, cada pull
+  request ganha uma URL própria. O `vercel.json` e o `public/_redirects` já
+  cobrem o fallback de SPA.
+- **GitHub Pages**: não tem preview por PR nativo; exige workflow que publique
+  o `dist/` de cada branch em um caminho separado.
+- **VPS próprio**: publicar por PR dá trabalho (nginx/Caddy + CI); normalmente
+  não compensa.
+
+Se não houver preview, use o checklist do pull request com screenshot e passos
+de teste.
+
+## 5. Cache
 
 - `/assets/*` tem hash no nome: `Cache-Control: public, max-age=31536000, immutable`.
 - `index.html` não tem hash: `Cache-Control: no-cache` para pegar deploy novo.
@@ -91,7 +106,7 @@ server {
   próprios: uma mudança de app não invalida o cache deles.
 - Não cacheie `_redirects`/`vercel.json` por muito tempo.
 
-## 5. Checklist pós-deploy
+## 6. Checklist pós-deploy
 
 - [ ] `/` carrega sem erro no console.
 - [ ] Deep link direto (ex.: `/admin/posts`) abre o app, não 404.
@@ -100,7 +115,7 @@ server {
 - [ ] Login demo funciona e o tema escuro persiste depois do reload.
 - [ ] Uma chamada real para a API retorna 200 (aba Network).
 
-## 6. Rollback
+## 7. Rollback
 
 O deploy é só um conjunto de arquivos: mantenha o `dist/` da última versão boa
 (ou o release anterior do host) e republique. Nada no front guarda estado de

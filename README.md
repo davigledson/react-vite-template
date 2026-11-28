@@ -37,9 +37,30 @@ npm run test:loop     # test:related com saída mínima (uso com agente)
 npm run test:coverage # Vitest com cobertura
 npm run check         # typecheck + lint + formatação + testes
 npm run check:full    # check + build
+npm run module <nome> [area] # esqueleto de feature/página
 npm run rename <nome> # renomeia o projeto a partir do template
 npm run preview       # serve o build de produção
 ```
+
+## Primeiros 30 minutos
+
+```bash
+npm ci
+cp .env.example .env
+npm run dev        # http://localhost:3010
+```
+
+1. **Onde as coisas ficam**: `features/` (domínio), `components/ui` (primitivas),
+   `components/layout` (chrome), `pages/` (composição), `lib/` (infra). A tabela
+   de dependência oficial está no [`AGENTS.md`](./AGENTS.md).
+2. **Conferir a base**: `npm run check` (typecheck, lint, formatação, 21 testes).
+3. **Criar uma feature**: `npm run module comments admin` e siga o que o script
+   imprime (rota e item de menu).
+4. **Desenvolver sem backend**: `VITE_ENABLE_MOCKS=true npm run dev` (ver
+   “Mocks em desenvolvimento”).
+5. **Decisões**: `docs/decisions.md` explica por que página é default export,
+   por que Tailwind puro, por que a sessão é stub, entre outras.
+6. **Antes do PR**: `npm run check` de novo e valide a tela no navegador.
 
 ## Path alias
 
@@ -93,13 +114,15 @@ src/
 ├── layouts/              # RootLayout, PublicLayout e AuthLayout
 ├── lib/                  # api.ts, env.ts, query-client.ts, query-keys.ts,
 │                         # format.ts e cn.ts
+├── mocks/                # handlers, server (testes) e worker (dev)
 ├── pages/                # composição; cada pasta tem seus componentes locais
 │   ├── admin/            # dashboard, posts, users
 │   ├── auth/             # login
 │   ├── error/            # ErrorPage (errorElement) e NotFoundPage (rota *)
 │   ├── public/           # home e about
 │   └── user/             # profile e settings
-└── routes/               # guards.ts, ProtectedRoute e PublicRoute
+├── routes/               # guards.ts, ProtectedRoute e PublicRoute
+└── test/                 # setup do Vitest e renderWithProviders
 ```
 
 ### Regra de dependência
@@ -113,6 +136,20 @@ ou para a feature dona do conceito. A única exceção consciente é
 sessão.
 
 ## Como adicionar uma feature
+
+O caminho curto é o scaffold:
+
+```bash
+npm run module comments          # área admin (padrão)
+npm run module comments public   # admin | user | public
+```
+
+Ele cria service, hooks de leitura, página com loading/erro/vazio, teste com
+MSW, chave em `query-keys`, fixture/handler em `src/mocks` e a zona do ESLint.
+Depois é só ajustar os TODOs, colar a rota impressa em `src/app/router.tsx` e,
+se quiser, o item em `src/config/navigation.ts`.
+
+O passo a passo manual (quando precisar fugir do padrão):
 
 1. Crie `src/features/<nome>/<nome>.service.ts` com as chamadas de API.
 2. Crie os hooks do TanStack Query em `src/features/<nome>/` usando
@@ -155,7 +192,7 @@ sessão.
   - [MSW](https://mswjs.io).
 - Configuração em `vitest.config.ts`; setup em `src/test/setup.ts`.
 - MSW roda com `onUnhandledFrame: 'error'`: teste que chamar uma URL não mockada
-  falha em vez de bater na rede. Handlers padrão em `src/test/msw/handlers.ts` e
+  falha em vez de bater na rede. Handlers padrão em `src/mocks/handlers.ts` e
   `server.use(...)` para sobrescrever por teste.
 - `src/test/render.tsx` expõe `renderWithProviders` (QueryClient novo +
   MemoryRouter) para testar páginas.
@@ -173,6 +210,26 @@ sessão.
 O CI (`.github/workflows/ci.yml`) roda `typecheck`, `lint`, `format:check`,
 `test` e `build` em push para `main` e em pull request. Localmente, o comando
 equivalente é `npm run check` (ou `npm run check:full` para incluir o build).
+
+## Mocks em desenvolvimento
+
+O mesmo MSW dos testes pode interceptar no navegador para desenvolver sem
+backend:
+
+```bash
+VITE_ENABLE_MOCKS=true npm run dev
+```
+
+- Handlers e fixtures ficam em `src/mocks/handlers.ts` (fonte única para dev e
+  teste).
+- Em dev, request não mockada segue para a API real (`onUnhandledFrame:
+'bypass'`); nos testes ela falha (`error`), para pegar mock esquecido.
+- O gate é `import.meta.env.DEV`: MSW não entra no bundle e o worker não é
+  registrado em produção (ele pode aparecer em `dist/` como arquivo estático,
+  sem ser baixado).
+- `public/mockServiceWorker.js` é gerado por `npx msw init public --save`; regenere
+  após atualizar o MSW.
+- Se o worker “grudar” depois de mudar handlers, faça hard reload.
 
 ## Modo escuro
 

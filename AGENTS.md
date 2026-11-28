@@ -33,6 +33,7 @@ Vale para pessoas e agentes. É curto e verificável; o "porquê" está no READM
 | `npm run test:loop -- <arquivo>`            | testes relacionados, saída mínima       |
 | `npm run check`                             | typecheck + lint + formatação + testes  |
 | `npm run check:full`                        | check + build                           |
+| `npm run module <nome> [area]`              | esqueleto de feature e página           |
 | `npm run rename "<nome>"`                   | renomeia o projeto (use `-- --dry-run`) |
 
 ## Mapa
@@ -47,8 +48,10 @@ src/
 ├── features/       domínio: service + hooks + tipos
 ├── layouts/        RootLayout, PublicLayout, AuthLayout
 ├── lib/            api, env, query-client, query-keys, format, cn
+├── mocks/          handlers, server (testes) e worker (dev)
 ├── pages/          composição; componentes locais em pages/<area>/<pagina>/components
-└── routes/         guards, ProtectedRoute, PublicRoute
+├── routes/         guards, ProtectedRoute, PublicRoute
+└── test/           setup do Vitest e renderWithProviders
 ```
 
 ## Regra de dependência
@@ -109,12 +112,25 @@ feature dona do conceito.
   `features/auth/session.ts` e registre `setAuthTokenGetter`.
 - `PublicRoute` redireciona por papel; não navegue duas vezes no hook de login.
 
+## Mocks
+
+- Handlers e fixtures ficam em `src/mocks`; a mesma fonte serve teste (`server`)
+  e dev (`worker`).
+- Dev: `VITE_ENABLE_MOCKS=true npm run dev`. O gate é `import.meta.env.DEV`; MSW
+  não entra no bundle de produção.
+- Em dev, request não mockada segue para a API real (`bypass`); nos testes falha
+  (`error`), para pegar mock esquecido.
+- `features`, `lib`, `components` e `routes` não importam `src/mocks` (o ESLint
+  barra); só `app`, `main` e testes.
+- `public/mockServiceWorker.js` é gerado; regenere com `npx msw init public --save`
+  após atualizar o MSW.
+
 ## Testes
 
 - Vitest + jsdom + Testing Library + MSW, com `onUnhandledFrame: 'error'`.
 - Um arquivo por comportamento, colado ao código, com no máximo ~80 linhas.
-  Reutilize `src/test` (`renderWithProviders`, handlers); sem mock por módulo se
-  o MSW resolve.
+  Reutilize `src/test` (`renderWithProviders`) e `src/mocks` (handlers); sem mock
+  por módulo se o MSW resolve.
 - Cobrir guards, sessão, hooks (sucesso/erro) e páginas (loading/vazio/erro).
 - Não testar detalhe do TanStack Query, estilo/Tailwind ou snapshot inteiro.
 - No loop, rode `npm run test:loop -- <arquivo>` (só os relacionados, saída
@@ -170,3 +186,7 @@ remoção de arquivo grande.
   `index.html`; use `npm run rename` em vez de editar à mão.
 - Não importe Zod em módulo do caminho inicial (ex.: `lib/env`): ele entra no
   primeiro load. Validação de env é manual; Zod fica nos formulários (lazy).
+- Os marcadores `// modules:` em `query-keys.ts`, `handlers.ts` e
+  `eslint.config.js` são usados pelo `npm run module`; não remova.
+- `public/mockServiceWorker.js` precisa ser regerado após atualizar o MSW.
+- Script de scaffold não altera o router: cole a rota impressa manualmente.

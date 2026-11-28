@@ -8,7 +8,7 @@ Vale para pessoas e agentes. É curto e verificável; o "porquê" está no READM
   TanStack Query 5, Tailwind v4, Zod.
 - SPA sem SSR que consome uma API HTTP externa. Erros no formato Problem
   Details (RFC 9457).
-- Escopo: template reutilizável — área pública, login demo, área do usuário e
+- Escopo: template reutilizável — área pública, login real, área do usuário e
   admin com CRUD de exemplo.
 - Deploy estático (fallback de SPA e subpasta) em `docs/deploy.md`.
 
@@ -108,8 +108,11 @@ feature dona do conceito.
 - Guards de loader (`requireAuth`, `requireAdmin`) e de componente
   (`ProtectedRoute`, `PublicRoute`) são conveniência de UI; autorização real é
   sempre no servidor.
-- Sessão é stub em `localStorage`; para API real, troque
-  `features/auth/session.ts` e registre `setAuthTokenGetter`.
+- Access token fica em memória (`features/auth/token.ts`); refresh é cookie
+  `HttpOnly` e nunca é lido pelo JavaScript.
+- `authApi` usa `withCredentials`; 401 dispara refresh e repete uma vez. O
+  refresh é serializado entre abas com Web Locks e login/logout via
+  `BroadcastChannel`.
 - `PublicRoute` redireciona por papel; não navegue duas vezes no hook de login.
 
 ## Mocks

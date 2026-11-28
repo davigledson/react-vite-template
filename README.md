@@ -53,13 +53,13 @@ npm run dev        # http://localhost:3010
 1. **Onde as coisas ficam**: `features/` (domínio), `components/ui` (primitivas),
    `components/layout` (chrome), `pages/` (composição), `lib/` (infra). A tabela
    de dependência oficial está no [`AGENTS.md`](./AGENTS.md).
-2. **Conferir a base**: `npm run check` (typecheck, lint, formatação, 21 testes).
+2. **Conferir a base**: `npm run check` (typecheck, lint, formatação, 20 testes).
 3. **Criar uma feature**: `npm run module comments admin` e siga o que o script
    imprime (rota e item de menu).
 4. **Desenvolver sem backend**: `VITE_ENABLE_MOCKS=true npm run dev` (ver
    “Mocks em desenvolvimento”).
 5. **Decisões**: `docs/decisions.md` explica por que página é default export,
-   por que Tailwind puro, por que a sessão é stub, entre outras.
+   por que Tailwind puro, por que o access token fica em memória, entre outras.
 6. **Antes do PR**: `npm run check` de novo e valide a tela no navegador.
 
 ## Path alias
@@ -81,6 +81,7 @@ Copie `.env.example` para `.env`:
 ```
 VITE_API_URL=https://jsonplaceholder.typicode.com
 VITE_API_TIMEOUT=10000
+VITE_AUTH_URL=/api/v1
 # VITE_BASE_PATH=/app/   # deploy em subpasta
 ```
 
@@ -90,6 +91,10 @@ VITE_API_TIMEOUT=10000
   desenvolvimento, cai no fallback do JSONPlaceholder com aviso no console; em
   produção o build falha antes de gerar `dist/` em vez de apontar para o lugar
   errado.
+- `VITE_AUTH_URL` é a base da API de autenticação. O padrão relativo
+  `/api/v1` usa o proxy do Vite (`/api` → `127.0.0.1:8080`) e, em produção,
+  exige front e API no mesmo host. Para API em outro site, use a URL absoluta
+  e configure CORS/SameSite no backend.
 - `VITE_BASE_PATH` é lida no build e usada como `base` do Vite e `basename` do
   Router. Veja `docs/deploy.md`.
 
@@ -166,22 +171,30 @@ O passo a passo manual (quando precisar fugir do padrão):
 
 ## Autenticação
 
-- A sessão é um stub em `localStorage` gerenciado por `AuthProvider`
-  (`src/features/auth/`), sincronizado entre abas.
-- Guards de loader em `src/routes/guards.ts`: `requireAuth` protege `/user` e
-  `requireAdmin` protege `/admin`.
+- Login real em `/login` (e-mail + senha) contra `VITE_AUTH_URL`.
+- O **access token fica em memória** (`features/auth/token.ts`), nunca em
+  `localStorage`.
+- O **refresh token é cookie `HttpOnly`** emitido pelo backend; o front não lê
+  nem guarda o valor. `authApi` usa `withCredentials: true`.
+- No boot e no reload, o `AuthProvider` chama `/auth/refresh` para recuperar a
+  sessão. Um 401 em rota autenticada dispara um refresh e repete a requisição.
+- O refresh é serializado entre abas com a Web Locks API; login/logout são
+  propagados por `BroadcastChannel` sem transportar token.
+- Guards de loader em `src/routes/guards.ts`: `requireAuth` e `requireAdmin`
+  são assíncronos e tentam recuperar a sessão pelo cookie antes do redirect.
 - Guards de componente em `src/routes/`: `ProtectedRoute` (aceita `role`) e
   `PublicRoute` (impede `/login` com sessão ativa).
-- Demo de login em `/login` (entrar como usuário ou admin).
-- Para plugar uma API real, use `setAuthTokenGetter` de `src/lib/api.ts` e troque
-  o conteúdo de `session.ts`. Guards de cliente são conveniência de UI; a
-  autorização de verdade é sempre no servidor.
+- Guards de cliente são conveniência de UI; a autorização de verdade é sempre
+  no servidor.
 
 ## Camada de API
 
-- `src/lib/api.ts` cria a instância do Axios com `baseURL` e timeout validados.
+- `src/lib/api.ts` cria `api` (domínio, Bearer) e `authApi` (autenticação, com
+  `withCredentials` para o cookie), com `baseURL` e timeout validados.
 - Erros são normalizados em `ApiError` (`status`, `problem`, `fields`), incluindo
   o formato `application/problem+json` quando a API usar RFC 9457.
+- `configureAuth` liga o retry de 401 ao refresh; `setAuthTokenGetter` mantém o
+  header `Authorization` sem acoplar `lib` à feature de auth.
 - Queries passam o `AbortSignal` do TanStack Query para cancelar requisições
   obsoletas.
 - `queryKeys` centraliza as chaves de cache em `src/lib/query-keys.ts`.

@@ -24,6 +24,9 @@ contexto, a decisão e a consequência.
 
 ## ADR 003 — Sessão demo em `localStorage`
 
+> Substituído pelo ADR 008: o access token agora fica em memória e o refresh é
+> cookie `HttpOnly`.
+
 - **Contexto**: o template precisa de áreas protegidas sem definir um provedor
   de identidade.
 - **Decisão**: `features/auth/session.ts` guarda um `SessionUser` mínimo;
@@ -66,3 +69,18 @@ contexto, a decisão e a consequência.
   usando marcadores `// modules:` para inserções idempotentes.
 - **Consequência**: zero dependência; o scaffold não edita o router (imprime o
   snippet) e o rename não reescreve histórico do git.
+
+## ADR 008 — Access em memória e refresh em cookie `HttpOnly`
+
+- **Contexto**: o backend emite o access token no corpo e o refresh em cookie
+  `HttpOnly`. Guardar qualquer um dos dois em `localStorage` expõe a credencial
+  a XSS e sobrevive ao fechamento da aba.
+- **Decisão**: `features/auth/token.ts` guarda o access token apenas em memória.
+  `authApi` usa `withCredentials: true`; o refresh é um cookie que o JavaScript
+  não lê. No boot e em 401, `AuthProvider`/interceptor chamam `/auth/refresh`,
+  com single-flight e Web Locks entre abas. Login/logout cruzam abas por
+  `BroadcastChannel`, sem transportar token.
+- **Consequência**: reload recupera a sessão pelo cookie; o servidor precisa
+  emitir cookie same-site (`SameSite=Strict`) e CORS com credenciais. Front e
+  API em sites diferentes exigem `SameSite=None; Secure` + CSRF. O access token
+  some no reload e é reemitido pelo refresh.

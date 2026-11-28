@@ -34,6 +34,11 @@ export function AppShell({ title, items }: AppShellProps) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [isMenuOpen, closeMenu])
 
+  useEffect(() => {
+    if (!isMenuOpen) return
+    document.querySelector<HTMLAnchorElement>('#app-sidebar a')?.focus()
+  }, [isMenuOpen])
+
   return (
     <div className="flex min-h-svh flex-col bg-zinc-50 text-zinc-800 dark:bg-zinc-950 dark:text-zinc-100">
       <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
@@ -56,7 +61,7 @@ export function AppShell({ title, items }: AppShellProps) {
           </div>
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <Button variant="ghost" size="sm" onClick={handleLogout} className="px-0">
+            <Button variant="ghost" size="none" onClick={handleLogout} className="text-sm">
               <LogOut size={15} />
               Sair
             </Button>

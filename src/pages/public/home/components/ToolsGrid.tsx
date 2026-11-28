@@ -39,8 +39,8 @@ const tools = [
   },
   {
     icon: ShieldCheck,
-    name: 'AuthContext',
-    description: 'Sessão reativa com useAuth, useLogin e useLogout.',
+    name: 'Auth + sessão',
+    description: 'Sessão reativa com AuthProvider, useAuth e guards de rota.',
   },
   {
     icon: Moon,

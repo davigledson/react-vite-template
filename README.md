@@ -81,7 +81,7 @@ src/
 │   └── theme/            # ThemeProvider + useTheme
 ├── components/
 │   ├── ui/               # primitivas: Button, Input, Textarea, Table,
-│   │                     # EmptyState, ErrorState, Skeleton, button-styles
+│   │                     # EmptyState, ErrorState, Skeleton, PageLoader, button-styles
 │   └── layout/           # AppShell, Navbar, Footer, Sidebar, ThemeToggle
 ├── config/               # app.ts (nome, storageKeys) e navigation.ts (nav)
 ├── features/             # domínio, agrupado por feature

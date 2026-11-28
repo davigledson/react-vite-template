@@ -87,6 +87,8 @@ server {
 
 - `/assets/*` tem hash no nome: `Cache-Control: public, max-age=31536000, immutable`.
 - `index.html` não tem hash: `Cache-Control: no-cache` para pegar deploy novo.
+- Vendors (`react`, `router`, `query`, `http`, `validation`) ficam em chunks
+  próprios: uma mudança de app não invalida o cache deles.
 - Não cacheie `_redirects`/`vercel.json` por muito tempo.
 
 ## 5. Checklist pós-deploy

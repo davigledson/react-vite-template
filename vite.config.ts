@@ -22,6 +22,37 @@ export default defineConfig(({ mode }) => {
   return {
     base: normalizeBasePath(env.VITE_BASE_PATH),
     plugins: [react(), tailwindcss()],
+    build: {
+      rolldownOptions: {
+        output: {
+          // Separa vendors para o cache sobreviver a mudanças de app.
+          advancedChunks: {
+            groups: [
+              {
+                name: 'react',
+                test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              },
+              {
+                name: 'router',
+                test: /node_modules[\\/]react-router[\\/]/,
+              },
+              {
+                name: 'query',
+                test: /node_modules[\\/]@tanstack[\\/]/,
+              },
+              {
+                name: 'http',
+                test: /node_modules[\\/](axios|follow-redirects)[\\/]/,
+              },
+              {
+                name: 'validation',
+                test: /node_modules[\\/](zod|@hookform)[\\/]/,
+              },
+            ],
+          },
+        },
+      },
+    },
     server: {
       port: 3010,
     },

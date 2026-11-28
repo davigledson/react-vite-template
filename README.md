@@ -96,16 +96,11 @@ src/
 
 ### Regra de dependência
 
-| De                                    | Pode importar                                        | Não pode                                   |
-| ------------------------------------- | ---------------------------------------------------- | ------------------------------------------ |
-| `pages/**`                            | `features/*`, `components/*`, `lib/*`, `config/*`    | —                                          |
-| `features/<x>`                        | `features/<x>`, `lib/*`, `components/ui`, `config/*` | `pages/**`, `features/<y>`                 |
-| `components/ui` e `components/layout` | `lib/*`, `config/*`                                  | `features/**`, `pages/**`                  |
-| `lib/**`                              | `lib/**`, `config/*`                                 | `features/**`, `pages/**`, `components/**` |
-
-`pages/` é a camada de composição: uma página pode importar hooks e services de
-várias features. Se duas features precisam da mesma coisa, ela sobe para `lib/`
-(infra) ou para a feature dona do conceito. A única exceção consciente é
+A regra normativa (quem pode importar quem) está no [`AGENTS.md`](./AGENTS.md).
+Em resumo: `pages/` é a camada de composição e pode usar várias features;
+`features/<x>` não importa outra feature nem `pages`; `components/ui` não importa
+domínio. Se duas features precisam da mesma coisa, ela sobe para `lib/` (infra)
+ou para a feature dona do conceito. A única exceção consciente é
 `components/layout` importar `features/auth`, porque o chrome do app mostra a
 sessão.
 

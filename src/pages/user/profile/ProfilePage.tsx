@@ -1,7 +1,8 @@
 import { useRouteLoaderData } from 'react-router'
 
-import { ProfileInfo } from './components/ProfileInfo'
 import { requireAuth } from '@/routes/guards'
+
+import { ProfileInfo } from './components/ProfileInfo'
 
 export default function ProfilePage() {
   const user = useRouteLoaderData<typeof requireAuth>('user')

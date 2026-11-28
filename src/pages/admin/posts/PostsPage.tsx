@@ -6,8 +6,8 @@ import { ErrorState } from '@/components/ui/ErrorState'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Table } from '@/components/ui/Table'
 import type { TableColumn } from '@/components/ui/Table'
-import { usePosts } from '@/features/posts/usePosts'
 import type { Post } from '@/features/posts/posts.service'
+import { usePosts } from '@/features/posts/usePosts'
 
 const columns: TableColumn<Post>[] = [
   { key: 'id', header: 'ID', className: 'w-16' },

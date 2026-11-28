@@ -8,9 +8,9 @@ import { AuthLayout } from '@/layouts/AuthLayout'
 import { PublicLayout } from '@/layouts/PublicLayout'
 import { RootLayout } from '@/layouts/RootLayout'
 import ErrorPage from '@/pages/error/ErrorPage'
+import { requireAdmin, requireAuth } from '@/routes/guards'
 import { ProtectedRoute } from '@/routes/ProtectedRoute'
 import { PublicRoute } from '@/routes/PublicRoute'
-import { requireAdmin, requireAuth } from '@/routes/guards'
 
 export const router = createBrowserRouter([
   {

@@ -1,8 +1,8 @@
 import toast from 'react-hot-toast'
 import { useNavigate } from 'react-router'
 
-import { useAuth } from '@/features/auth/useAuth'
 import type { SessionUser } from '@/features/auth/session'
+import { useAuth } from '@/features/auth/useAuth'
 
 export function useLogin() {
   const { login } = useAuth()

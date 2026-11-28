@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router'
 
 import { buttonStyles } from '@/components/ui/button-styles'
@@ -7,6 +8,11 @@ export default function ErrorPage() {
   const title = isRouteErrorResponse(error)
     ? `${error.status} ${error.statusText}`
     : 'Algo deu errado'
+
+  useEffect(() => {
+    // O errorElement engole a exceção; logar aqui evita depurar no escuro.
+    console.error('Erro de rota:', error)
+  }, [error])
 
   return (
     <section className="flex min-h-svh flex-col items-center justify-center gap-2 bg-zinc-50 px-4 text-center text-zinc-800 dark:bg-zinc-950 dark:text-zinc-100">

@@ -22,7 +22,7 @@ export function Sidebar({ items, open, onClose }: SidebarProps) {
       <aside
         id="app-sidebar"
         className={`fixed inset-y-0 left-0 z-50 w-56 shrink-0 border-r border-zinc-200 bg-white transition-transform duration-200 dark:border-zinc-800 dark:bg-zinc-950 md:static md:translate-x-0 ${
-          open ? 'translate-x-0' : '-translate-x-full'
+          open ? 'visible translate-x-0' : 'invisible -translate-x-full md:visible'
         }`}
       >
         <div className="flex items-center justify-between px-4 pt-4 md:hidden">

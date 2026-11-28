@@ -26,7 +26,7 @@ export function Table<T>({
         <thead className="border-b border-zinc-200 bg-zinc-50 text-xs uppercase tracking-wide text-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-500">
           <tr>
             {columns.map((column) => (
-              <th key={column.key} className={column.className}>
+              <th key={column.key} scope="col" className={column.className}>
                 <span className="block px-4 py-3 font-medium">{column.header}</span>
               </th>
             ))}

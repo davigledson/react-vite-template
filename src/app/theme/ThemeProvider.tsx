@@ -13,6 +13,10 @@ function getInitialTheme(): Theme {
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
+function parseTheme(value: string | null): Theme | null {
+  return value === 'light' || value === 'dark' ? value : null
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
 
@@ -24,6 +28,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       // localStorage indisponível: o tema continua válido para a sessão atual.
     }
   }, [theme])
+
+  // Mantém o tema sincronizado entre abas.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== appConfig.storageKeys.theme) return
+
+      const next = parseTheme(event.newValue)
+      if (next) setTheme(next)
+    }
+
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
 
   const toggleTheme = useCallback(() => {
     setTheme((current) => (current === 'dark' ? 'light' : 'dark'))

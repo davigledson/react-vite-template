@@ -32,6 +32,8 @@ npm run format        # formata com Prettier
 npm run format:check  # verifica formatação (CI)
 npm run test          # Vitest (uma execução)
 npm run test:watch    # Vitest em watch
+npm run test:related  # só testes afetados pelos arquivos informados
+npm run test:loop     # test:related com saída mínima (uso com agente)
 npm run test:coverage # Vitest com cobertura
 npm run check         # typecheck + lint + formatação + testes
 npm run check:full    # check + build
@@ -164,6 +166,9 @@ sessão.
   - `src/pages/admin/posts/PostsPage.test.tsx` — tabela, vazio e erro com retry
 - Regra: fluxo novo ganha teste; página nova copia o modelo de
   `PostsPage.test.tsx`.
+- No loop de desenvolvimento, rode só o relacionado com saída mínima:
+  `npm run test:loop -- src/features/posts/usePost.ts` (ou `test:related` sem
+  reporter). A suíte completa fica para antes de finalizar e para o CI.
 
 O CI (`.github/workflows/ci.yml`) roda `typecheck`, `lint`, `format:check`,
 `test` e `build` em push para `main` e em pull request. Localmente, o comando

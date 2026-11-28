@@ -30,6 +30,7 @@ Vale para pessoas e agentes. É curto e verificável; o "porquê" está no READM
 | `npm run lint` / `lint:fix`                 | ESLint                                  |
 | `npm run format` / `format:check`           | Prettier                                |
 | `npm test` / `test:watch` / `test:coverage` | Vitest                                  |
+| `npm run test:loop -- <arquivo>`            | testes relacionados, saída mínima       |
 | `npm run check`                             | typecheck + lint + formatação + testes  |
 | `npm run check:full`                        | check + build                           |
 | `npm run rename "<nome>"`                   | renomeia o projeto (use `-- --dry-run`) |
@@ -111,8 +112,17 @@ feature dona do conceito.
 ## Testes
 
 - Vitest + jsdom + Testing Library + MSW, com `onUnhandledFrame: 'error'`.
+- Um arquivo por comportamento, colado ao código, com no máximo ~80 linhas.
+  Reutilize `src/test` (`renderWithProviders`, handlers); sem mock por módulo se
+  o MSW resolve.
 - Cobrir guards, sessão, hooks (sucesso/erro) e páginas (loading/vazio/erro).
 - Não testar detalhe do TanStack Query, estilo/Tailwind ou snapshot inteiro.
+- No loop, rode `npm run test:loop -- <arquivo>` (só os relacionados, saída
+  mínima); a suíte completa é para antes de finalizar e para o CI.
+- Não leia a suíte inteira: abra o teste da área e, se falhar, leia só o que
+  falhou.
+- Sem snapshot e sem `test:coverage` no chat.
+- Mudança puramente visual: valide no navegador, não crie teste.
 - Proibido `sleep`/timeout fixo; use `findBy*` e `waitFor`.
 
 ## Git

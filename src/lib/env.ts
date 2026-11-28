@@ -1,34 +1,48 @@
-import { z } from 'zod'
-
 const DEV_API_URL_FALLBACK = 'https://jsonplaceholder.typicode.com'
+const DEFAULT_API_TIMEOUT_MS = 10_000
 
-const rawApiUrl =
-  import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? DEV_API_URL_FALLBACK : undefined)
-
-if (import.meta.env.DEV && !import.meta.env.VITE_API_URL) {
-  console.warn(
-    `[env] VITE_API_URL não definida; usando o fallback de desenvolvimento (${DEV_API_URL_FALLBACK}).`,
-  )
+function fail(message: string): never {
+  throw new Error(`[env] ${message}`)
 }
 
-const envSchema = z.object({
-  VITE_API_URL: z.url({ error: 'VITE_API_URL deve ser uma URL válida' }),
-  VITE_API_TIMEOUT: z.coerce.number().int().positive().default(10_000),
-})
+function readApiUrl(): string {
+  const value = import.meta.env.VITE_API_URL
 
-const parsed = envSchema.safeParse({
-  VITE_API_URL: rawApiUrl,
-  VITE_API_TIMEOUT: import.meta.env.VITE_API_TIMEOUT,
-})
+  if (!value) {
+    if (!import.meta.env.DEV) {
+      fail(
+        'VITE_API_URL é obrigatória em produção. Copie .env.example para .env ou defina a variável no build.',
+      )
+    }
 
-if (!parsed.success) {
-  const details = parsed.error.issues
-    .map((issue) => `- ${issue.path.join('.') || '(raiz)'}: ${issue.message}`)
-    .join('\n')
-  throw new Error(`[env] Configuração inválida:\n${details}`)
+    console.warn(
+      `[env] VITE_API_URL não definida; usando o fallback de desenvolvimento (${DEV_API_URL_FALLBACK}).`,
+    )
+    return DEV_API_URL_FALLBACK
+  }
+
+  try {
+    new URL(value)
+  } catch {
+    fail(`VITE_API_URL deve ser uma URL válida (recebido: "${value}").`)
+  }
+
+  return value
+}
+
+function readApiTimeout(): number {
+  const raw = import.meta.env.VITE_API_TIMEOUT
+  if (!raw) return DEFAULT_API_TIMEOUT_MS
+
+  const value = Number(raw)
+  if (!Number.isInteger(value) || value <= 0) {
+    fail(`VITE_API_TIMEOUT deve ser um inteiro positivo (recebido: "${raw}").`)
+  }
+
+  return value
 }
 
 export const env = {
-  apiUrl: parsed.data.VITE_API_URL,
-  apiTimeout: parsed.data.VITE_API_TIMEOUT,
+  apiUrl: readApiUrl(),
+  apiTimeout: readApiTimeout(),
 } as const

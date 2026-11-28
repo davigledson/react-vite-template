@@ -158,3 +158,5 @@ remoção de arquivo grande.
   pública.
 - Ao renomear, a chave de tema muda em `config/app.ts` **e** no inline do
   `index.html`; use `npm run rename` em vez de editar à mão.
+- Não importe Zod em módulo do caminho inicial (ex.: `lib/env`): ele entra no
+  primeiro load. Validação de env é manual; Zod fica nos formulários (lazy).

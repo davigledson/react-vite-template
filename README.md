@@ -13,7 +13,7 @@ app, `pages/` para composição e `lib/` para infraestrutura.
 - [React Router v7](https://reactrouter.com) em data mode (`createBrowserRouter`) com rotas protegidas por loader
 - [TanStack Query v5](https://tanstack.com/query) para estado assíncrono/servidor
 - [Axios](https://axios-http.com) com instância configurada, erro tipado e token plugável
-- [Zod](https://zod.dev) para validação de formulários e das variáveis de ambiente
+- [Zod](https://zod.dev) para validação de formulários
 - [React Hook Form](https://react-hook-form.com) para formulários
 - [Recharts](https://recharts.org) para gráficos (demo no dashboard admin)
 - [Lucide React](https://lucide.dev) para ícones
@@ -62,7 +62,8 @@ VITE_API_TIMEOUT=10000
 ```
 
 - Variáveis precisam do prefixo `VITE_` e são tipadas em `src/vite-env.d.ts`.
-- `src/lib/env.ts` valida tudo com Zod no boot. Sem `VITE_API_URL` em
+- `src/lib/env.ts` valida as variáveis no boot sem dependência extra: Zod fica
+  só nos formulários, fora do bundle inicial. Sem `VITE_API_URL` em
   desenvolvimento, cai no fallback do JSONPlaceholder com aviso no console; em
   produção o build falha antes de gerar `dist/` em vez de apontar para o lugar
   errado.

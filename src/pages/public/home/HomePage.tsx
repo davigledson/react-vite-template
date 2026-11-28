@@ -1,10 +1,12 @@
-import { usePosts } from '@/hooks/usePosts'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { Skeleton } from '@/components/ui/Skeleton'
+import { usePosts } from '@/features/posts/usePosts'
 
 import { PostCard } from './components/PostCard'
 import { ToolsGrid } from './components/ToolsGrid'
 
-export function HomePage() {
-  const { data: posts, isPending, isError, error } = usePosts()
+export default function HomePage() {
+  const { data: posts, isPending, isError, error, refetch } = usePosts()
 
   return (
     <div className="space-y-10">
@@ -22,24 +24,37 @@ export function HomePage() {
         <h2 className="mb-4 text-lg font-semibold tracking-tight">
           Demo: TanStack Query + Axios + Services
         </h2>
+
         {isPending && (
           <div aria-busy="true" className="space-y-3">
             {Array.from({ length: 5 }).map((_, index) => (
-              <div
-                key={index}
-                className="h-20 animate-pulse rounded-lg bg-zinc-200 dark:bg-zinc-700"
-              />
+              <Skeleton key={index} className="h-20" />
             ))}
           </div>
         )}
+
         {isError && (
-          <p
+          <div
             role="alert"
             className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300"
           >
-            Erro ao carregar os posts: {error.message}
-          </p>
+            <p>Erro ao carregar os posts: {error.message}</p>
+            <button
+              type="button"
+              onClick={() => {
+                void refetch()
+              }}
+              className="mt-2 font-medium underline underline-offset-4"
+            >
+              Tentar novamente
+            </button>
+          </div>
         )}
+
+        {!isPending && !isError && posts?.length === 0 && (
+          <EmptyState title="Nenhum post disponível" />
+        )}
+
         <ul className="space-y-3">
           {posts?.map((post) => (
             <PostCard key={post.id} post={post} />

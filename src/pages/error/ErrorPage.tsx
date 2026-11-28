@@ -1,21 +1,20 @@
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router'
 
-export function ErrorPage() {
+import { buttonStyles } from '@/components/ui/button-styles'
+
+export default function ErrorPage() {
   const error = useRouteError()
   const title = isRouteErrorResponse(error)
     ? `${error.status} ${error.statusText}`
     : 'Algo deu errado'
 
   return (
-    <section className="flex min-h-[60vh] flex-col items-center justify-center gap-2 text-center">
+    <section className="flex min-h-svh flex-col items-center justify-center gap-2 bg-zinc-50 px-4 text-center text-zinc-800 dark:bg-zinc-950 dark:text-zinc-100">
       <h1 className="text-4xl font-bold text-zinc-900 dark:text-zinc-50">{title}</h1>
       <p className="text-zinc-500 dark:text-zinc-400">
         A página não existe ou ocorreu um erro inesperado.
       </p>
-      <Link
-        to="/"
-        className="mt-4 rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700"
-      >
+      <Link to="/" className={buttonStyles({ className: 'mt-4' })}>
         Voltar para a Home
       </Link>
     </section>

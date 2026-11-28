@@ -1,25 +1,19 @@
-import { QueryClientProvider } from '@tanstack/react-query'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Toaster } from 'react-hot-toast'
 import { RouterProvider } from 'react-router'
 
 import './index.css'
 
-import { AuthProvider } from '@/contexts/AuthContext'
-import { ThemeProvider } from '@/contexts/ThemeContext'
-import { queryClient } from '@/lib/query-client'
-import { router } from '@/router'
+import { AppProviders } from '@/app/providers'
+import { router } from '@/app/router'
 
-createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root')
+if (!rootElement) throw new Error('Elemento #root não encontrado')
+
+createRoot(rootElement).render(
   <StrictMode>
-    <ThemeProvider>
-      <AuthProvider>
-        <QueryClientProvider client={queryClient}>
-          <Toaster position="top-right" />
-          <RouterProvider router={router} />
-        </QueryClientProvider>
-      </AuthProvider>
-    </ThemeProvider>
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>
   </StrictMode>,
 )

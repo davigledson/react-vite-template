@@ -1,6 +1,6 @@
 import { UsersTable } from './components/UsersTable'
 
-export function UsersPage() {
+export default function UsersPage() {
   return (
     <section>
       <h1 className="text-2xl font-bold tracking-tight">Usuários</h1>

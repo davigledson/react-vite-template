@@ -1,10 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>react-vite-template</title>
+    <meta
+      name="description"
+      content="Template de frontend com React, TypeScript, Vite e Tailwind CSS."
+    />
+    <title>React Template</title>
+    <script>
+      // Aplica o tema antes do primeiro paint para evitar flash de tema claro.
+      // A chave precisa ser a mesma de src/config/app.ts (storageKeys.theme).
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('react-template.theme')
+          var isDark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.classList.toggle('dark', isDark)
+        } catch (error) {
+          // localStorage indisponível: mantém o tema claro.
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

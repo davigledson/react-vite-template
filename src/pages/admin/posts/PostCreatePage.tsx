@@ -1,8 +1,8 @@
-import { useCreatePost } from '@/hooks/useCreatePost'
+import { useCreatePost } from '@/features/posts/useCreatePost'
 
 import { PostForm } from './components/PostForm'
 
-export function PostCreatePage() {
+export default function PostCreatePage() {
   const createPost = useCreatePost()
 
   return (

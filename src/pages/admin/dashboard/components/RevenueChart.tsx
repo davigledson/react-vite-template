@@ -8,6 +8,8 @@ import {
   YAxis,
 } from 'recharts'
 
+import { formatCurrencyBRL } from '@/lib/format'
+
 const data = [
   { month: 'Jan', revenue: 4200 },
   { month: 'Fev', revenue: 3800 },
@@ -59,7 +61,7 @@ export function RevenueChart() {
               tickFormatter={(value) => `${Number(value) / 1000}k`}
             />
             <Tooltip
-              formatter={(value) => [`R$ ${Number(value).toLocaleString('pt-BR')}`, 'Receita']}
+              formatter={(value) => [formatCurrencyBRL(Number(value)), 'Receita']}
               cursor={{ stroke: '#a1a1aa', strokeOpacity: 0.3 }}
             />
             <Area

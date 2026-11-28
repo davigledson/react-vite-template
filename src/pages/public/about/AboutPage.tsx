@@ -1,6 +1,6 @@
 import { TechStack } from './components/TechStack'
 
-export function AboutPage() {
+export default function AboutPage() {
   return (
     <section>
       <h1 className="mb-1 text-2xl font-bold tracking-tight">About</h1>

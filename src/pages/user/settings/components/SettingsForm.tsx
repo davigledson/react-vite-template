@@ -1,3 +1,9 @@
+import { Button } from '@/components/ui/Button'
+
+/**
+ * Formulário estático de demonstração. Troque por react-hook-form + service
+ * quando existir um endpoint de preferências.
+ */
 export function SettingsForm() {
   return (
     <form className="mt-6 max-w-md space-y-4">
@@ -20,12 +26,7 @@ export function SettingsForm() {
           Receber notificações por e-mail
         </label>
       </div>
-      <button
-        type="button"
-        className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700"
-      >
-        Salvar
-      </button>
+      <Button type="button">Salvar</Button>
     </form>
   )
 }

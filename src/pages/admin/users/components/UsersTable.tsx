@@ -1,3 +1,7 @@
+/**
+ * Dados estáticos de demonstração. Quando existir um endpoint de usuários,
+ * troque por um hook em features/users usando TanStack Query.
+ */
 const users = [
   { id: 1, name: 'Ana Souza', email: 'ana@exemplo.com', role: 'user' },
   { id: 2, name: 'Bruno Lima', email: 'bruno@exemplo.com', role: 'user' },

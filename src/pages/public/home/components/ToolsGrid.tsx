@@ -2,7 +2,6 @@ import {
   AtSign,
   Bell,
   Brush,
-  FileDown,
   FormInput,
   Globe,
   LineChart,
@@ -36,7 +35,7 @@ const tools = [
   {
     icon: Globe,
     name: 'Axios + Services',
-    description: 'Cliente HTTP com instância em lib/api.ts e serviços em services/.',
+    description: 'Cliente HTTP com instância em lib/api.ts e serviços em features/.',
   },
   {
     icon: ShieldCheck,
@@ -46,17 +45,12 @@ const tools = [
   {
     icon: Moon,
     name: 'Modo escuro',
-    description: 'ThemeContext com persistência no localStorage.',
+    description: 'ThemeProvider com persistência no localStorage e sem flash.',
   },
   {
     icon: LineChart,
     name: 'Recharts',
     description: 'Gráficos no dashboard admin (área e barras).',
-  },
-  {
-    icon: FileDown,
-    name: '@react-pdf/renderer',
-    description: 'Geração de PDFs direto no cliente.',
   },
   {
     icon: FormInput,

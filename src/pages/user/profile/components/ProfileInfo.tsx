@@ -1,4 +1,4 @@
-import type { SessionUser } from '@/services/auth.service'
+import type { SessionUser } from '@/features/auth/session'
 
 interface ProfileInfoProps {
   user: SessionUser

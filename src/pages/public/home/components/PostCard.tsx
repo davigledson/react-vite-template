@@ -1,4 +1,4 @@
-import type { Post } from '@/services/posts.service'
+import type { Post } from '@/features/posts/posts.service'
 
 interface PostCardProps {
   post: Post

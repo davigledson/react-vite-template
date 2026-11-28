@@ -1,21 +1,23 @@
 # React + TypeScript + Vite Template
 
-Template de frontend com React 19, TypeScript, Vite e ferramentas prontas para produção.
+Template de frontend com React 19, TypeScript, Vite e ferramentas prontas para
+produção. A estrutura é organizada por camadas com dono claro: `features/` para
+domínio, `components/ui` para primitivas, `components/layout` para o chrome do
+app, `pages/` para composição e `lib/` para infraestrutura.
 
 ## Stack
 
-- [React 19](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
-- [Vite 8](https://vite.dev) com HMR
+- [React 19](https://react.dev) + [TypeScript](https://www.typescriptlang.org) em modo `strict`
+- [Vite 8](https://vite.dev) com HMR e rotas lazy
 - [Tailwind CSS v4](https://tailwindcss.com) via plugin nativo do Vite, com modo escuro
 - [React Router v7](https://reactrouter.com) em data mode (`createBrowserRouter`) com rotas protegidas por loader
 - [TanStack Query v5](https://tanstack.com/query) para estado assíncrono/servidor
-- [Axios](https://axios-http.com) com instância configurada e camada de services
+- [Axios](https://axios-http.com) com instância configurada, erro tipado e token plugável
+- [Zod](https://zod.dev) para validação de formulários e das variáveis de ambiente
+- [React Hook Form](https://react-hook-form.com) para formulários
 - [Recharts](https://recharts.org) para gráficos (demo no dashboard admin)
-- [@react-pdf/renderer](https://react-pdf.org) para geração de PDFs no cliente
-- [React Hook Form](https://react-hook-form.com) + [Zod](https://zod.dev) para formulários com validação por schema
 - [Lucide React](https://lucide.dev) para ícones
 - [React Hot Toast](https://react-hot-toast.com) para notificações
-- Context API: `AuthContext` (sessão) e `ThemeContext` (tema claro/escuro)
 - [ESLint](https://eslint.org) + [Prettier](https://prettier.io)
 
 ## Scripts
@@ -23,7 +25,9 @@ Template de frontend com React 19, TypeScript, Vite e ferramentas prontas para p
 ```bash
 npm run dev           # servidor de desenvolvimento
 npm run build         # type-check + build de produção
+npm run typecheck     # só o type-check (tsc -b)
 npm run lint          # ESLint
+npm run lint:fix      # ESLint com --fix
 npm run format        # formata com Prettier
 npm run format:check  # verifica formatação (CI)
 npm run preview       # serve o build de produção
@@ -35,88 +39,126 @@ O alias `@/` aponta para `src/`:
 
 ```ts
 import { api } from '@/lib/api'
+import { usePosts } from '@/features/posts/usePosts'
+import { Button } from '@/components/ui/Button'
 ```
 
 Configurado em `vite.config.ts` e `tsconfig.app.json`.
 
 ## Variáveis de ambiente
 
-Copie `.env.example` para `.env` e ajuste conforme necessário:
+Copie `.env.example` para `.env`:
 
 ```
 VITE_API_URL=https://jsonplaceholder.typicode.com
+VITE_API_TIMEOUT=10000
 ```
 
-Variáveis precisam do prefixo `VITE_` e são tipadas em `src/vite-env.d.ts`.
+- Variáveis precisam do prefixo `VITE_` e são tipadas em `src/vite-env.d.ts`.
+- `src/lib/env.ts` valida tudo com Zod no boot. Sem `VITE_API_URL` em
+  desenvolvimento, cai no fallback do JSONPlaceholder com aviso no console; em
+  produção o app falha na inicialização em vez de apontar para o lugar errado.
 
 ## Estrutura
 
-```
+```text
 src/
-├── components/   # componentes globais (Navbar, Footer) + shared/ para compartilhados
-├── contexts/     # AuthContext (sessão) e ThemeContext (modo escuro)
-├── layouts/      # layout por área: Public, Auth, Admin e User (PascalCase)
-├── pages/
-│   ├── public/   # páginas abertas do site
-│   ├── auth/     # login, registro
-│   ├── user/     # painel do usuário (protegido por requireAuth)
-│   ├── admin/    # painel administrativo com dashboard (protegido por requireAdmin)
-│   └── error/    # errorElement global
-│   cada pasta de página contém seus próprios components/
-├── hooks/        # hooks customizados (useAuth, useLogin, useLogout, useTheme, usePosts)
-├── lib/          # infraestrutura (api.ts, query-client.ts)
-├── services/     # camada de domínio/backend no padrão <nome>.service.ts (auth.service.ts, posts.service.ts)
-├── main.tsx      # entrypoint (providers: Theme > Auth > QueryClient)
-├── router.tsx    # definição de rotas por área
-├── routes/       # guards em componente: ProtectedRoute e PublicRoute
-└── index.css     # Tailwind + variante dark
+├── main.tsx              # entrypoint: AppProviders + RouterProvider
+├── app/                  # bootstrap da aplicação
+│   ├── providers.tsx     # Theme > Auth > QueryClient > Toaster
+│   ├── router.tsx        # rotas em data mode, com lazy e handle.title
+│   ├── lazy.ts           # adapta "export default Page" para o lazy do Router
+│   └── theme/            # ThemeProvider + useTheme
+├── components/
+│   ├── ui/               # primitivas: Button, Input, Textarea, Table,
+│   │                     # EmptyState, ErrorState, Skeleton, button-styles
+│   └── layout/           # AppShell, Navbar, Footer, Sidebar, ThemeToggle
+├── config/               # app.ts (nome, storageKeys) e navigation.ts (nav)
+├── features/             # domínio, agrupado por feature
+│   ├── auth/             # session, AuthProvider, useAuth/useLogin/useLogout
+│   └── posts/            # posts.service.ts + hooks
+├── layouts/              # RootLayout, PublicLayout e AuthLayout
+├── lib/                  # api.ts, env.ts, query-client.ts, query-keys.ts,
+│                         # format.ts e cn.ts
+├── pages/                # composição; cada pasta tem seus componentes locais
+│   ├── admin/            # dashboard, posts, users
+│   ├── auth/             # login
+│   ├── error/            # ErrorPage (errorElement) e NotFoundPage (rota *)
+│   ├── public/           # home e about
+│   └── user/             # profile e settings
+└── routes/               # guards.ts, ProtectedRoute e PublicRoute
 ```
 
-## Autenticação e áreas
+### Regra de dependência
 
-- Sessão stub em `localStorage`, gerenciada por `AuthContext` (`useAuth`)
-- Guards no nível do loader em `src/services/auth.service.ts`:
-  - `requireAuth`: protege `/user`
-  - `requireAdmin`: protege `/admin` (exige role `admin`)
-- Guards em componente em `src/routes/` (camada extra, baseada no `AuthContext`):
-  - `ProtectedRoute`: exige sessão; aceita prop `role` para restringir por papel
-  - `PublicRoute`: impede acesso a `/login` quando já autenticado
-- Demo de login em `/login` (entrar como usuário ou admin)
+| De                                    | Pode importar                                        | Não pode                                   |
+| ------------------------------------- | ---------------------------------------------------- | ------------------------------------------ |
+| `pages/**`                            | `features/*`, `components/*`, `lib/*`, `config/*`    | —                                          |
+| `features/<x>`                        | `features/<x>`, `lib/*`, `components/ui`, `config/*` | `pages/**`, `features/<y>`                 |
+| `components/ui` e `components/layout` | `lib/*`, `config/*`                                  | `features/**`, `pages/**`                  |
+| `lib/**`                              | `lib/**`, `config/*`                                 | `features/**`, `pages/**`, `components/**` |
+
+`pages/` é a camada de composição: uma página pode importar hooks e services de
+várias features. Se duas features precisam da mesma coisa, ela sobe para `lib/`
+(infra) ou para a feature dona do conceito. A única exceção consciente é
+`components/layout` importar `features/auth`, porque o chrome do app mostra a
+sessão.
+
+## Como adicionar uma feature
+
+1. Crie `src/features/<nome>/<nome>.service.ts` com as chamadas de API.
+2. Crie os hooks do TanStack Query em `src/features/<nome>/` usando
+   `queryKeys` de `src/lib/query-keys.ts` (adicione a chave lá).
+3. Crie a página em `src/pages/<area>/<nome>/` e os componentes específicos em
+   `pages/<area>/<nome>/components/`.
+4. Registre a rota em `src/app/router.tsx` com `lazyPage(...)` e
+   `handle: { title: '...' }`.
+5. Se precisar de item de menu, adicione em `src/config/navigation.ts`.
+6. Se a rota for protegida, use `loader: requireAuth`/`requireAdmin` e o
+   `<ProtectedRoute>` com o papel exigido.
+
+## Autenticação
+
+- A sessão é um stub em `localStorage` gerenciado por `AuthProvider`
+  (`src/features/auth/`), sincronizado entre abas.
+- Guards de loader em `src/routes/guards.ts`: `requireAuth` protege `/user` e
+  `requireAdmin` protege `/admin`.
+- Guards de componente em `src/routes/`: `ProtectedRoute` (aceita `role`) e
+  `PublicRoute` (impede `/login` com sessão ativa).
+- Demo de login em `/login` (entrar como usuário ou admin).
+- Para plugar uma API real, use `setAuthTokenGetter` de `src/lib/api.ts` e troque
+  o conteúdo de `session.ts`. Guards de cliente são conveniência de UI; a
+  autorização de verdade é sempre no servidor.
+
+## Camada de API
+
+- `src/lib/api.ts` cria a instância do Axios com `baseURL` e timeout validados.
+- Erros são normalizados em `ApiError` (`status`, `problem`, `fields`), incluindo
+  o formato `application/problem+json` quando a API usar RFC 9457.
+- Queries passam o `AbortSignal` do TanStack Query para cancelar requisições
+  obsoletas.
+- `queryKeys` centraliza as chaves de cache em `src/lib/query-keys.ts`.
 
 ## Modo escuro
 
-Alternável pelo botão na navbar/painéis. Implementado com classe `.dark` no `<html>`
-via `@custom-variant` do Tailwind v4 e persistência no localStorage (`ThemeContext`).
+Alternável pelo botão na navbar/painéis. A classe `.dark` é aplicada no `<html>`
+por um script inline em `index.html` **antes** do primeiro paint (sem flash) e
+mantida pelo `ThemeProvider`, com persistência em `localStorage`. A chave fica em
+`src/config/app.ts` e precisa estar igual no script inline.
 
 ## Exemplo de CRUD
 
-- O módulo `src/pages/admin/posts/` é autocontido: a tabela genérica (`Table`) e as
-  primitivas de formulário (`Form`, com `Input`/`Textarea` prontas para react-hook-form)
-  vivem em seu `components/`
+- O módulo `src/pages/admin/posts/` é autocontido: `PostForm` é da página; a
+  tabela e os campos de formulário são primitivas em `src/components/ui/`.
 - Fluxo completo contra a JSONPlaceholder:
-  - `/admin/posts` — listagem com a tabela
+  - `/admin/posts` — listagem com loading, erro com retry e estado vazio
   - `/admin/posts/new` — criação (react-hook-form + zod)
-  - `/admin/posts/:id/edit` — edição com dados pré-carregados
+  - `/admin/posts/:id/edit` — edição com dados pré-carregados e validação de id
+- `UsersPage` e `SettingsForm` são demos estáticas e estão comentadas como tal.
 
-## Expanding the ESLint configuration
+## Acessibilidade
 
-Para aplicações em produção, habilite regras com type-aware linting:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      tseslint.configs.recommendedTypeChecked,
-      // ou tseslint.configs.strictTypeChecked para mais rigor
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-    },
-  },
-])
-```
+- Drawer de menu fecha com `Escape`, devolve o foco ao botão e expõe
+  `aria-expanded`/`aria-controls`.
+- `ThemeToggle` usa `aria-pressed`.
+- Formulários têm `label` associado e `aria-invalid` nos campos com erro.

@@ -1,23 +1,60 @@
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 
-import { usePost } from '@/hooks/usePost'
-import { useUpdatePost } from '@/hooks/useUpdatePost'
+import { buttonStyles } from '@/components/ui/button-styles'
+import { EmptyState } from '@/components/ui/EmptyState'
+import { ErrorState } from '@/components/ui/ErrorState'
+import { Skeleton } from '@/components/ui/Skeleton'
+import { usePost } from '@/features/posts/usePost'
+import { useUpdatePost } from '@/features/posts/useUpdatePost'
 
 import { PostForm } from './components/PostForm'
 
-export function PostEditPage() {
+export default function PostEditPage() {
   const { id } = useParams()
   const postId = id ? Number(id) : undefined
-  const { data: post, isLoading } = usePost(postId)
+  const isValidId = postId !== undefined && Number.isInteger(postId) && postId > 0
+
+  const { data: post, isPending, isError, error, refetch } = usePost(isValidId ? postId : undefined)
   const updatePost = useUpdatePost()
 
   return (
     <section>
       <h1 className="text-xl font-bold tracking-tight">Editar post</h1>
 
-      {isLoading || !post ? (
-        <p className="mt-6 text-sm text-zinc-500 dark:text-zinc-400">Carregando...</p>
-      ) : (
+      {!isValidId && (
+        <>
+          <EmptyState
+            title="Post não encontrado"
+            description="O identificador informado é inválido."
+          />
+          <Link to="/admin/posts" className={buttonStyles({ variant: 'secondary' })}>
+            Voltar para a lista
+          </Link>
+        </>
+      )}
+
+      {isValidId && isPending && (
+        <div className="mt-6 space-y-3">
+          <Skeleton className="h-16" />
+          <Skeleton className="h-32" />
+        </div>
+      )}
+
+      {isValidId && isError && (
+        <ErrorState
+          title="Não foi possível carregar o post"
+          description={error.message}
+          onRetry={() => {
+            void refetch()
+          }}
+        />
+      )}
+
+      {isValidId && !isPending && !isError && !post && (
+        <EmptyState title="Post não encontrado" description="Esse post não existe mais." />
+      )}
+
+      {isValidId && post && (
         <PostForm
           defaultValues={{ title: post.title, body: post.body }}
           submitLabel="Salvar alterações"

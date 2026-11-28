@@ -1,6 +1,6 @@
 import { SettingsForm } from './components/SettingsForm'
 
-export function SettingsPage() {
+export default function SettingsPage() {
   return (
     <section>
       <h1 className="text-2xl font-bold tracking-tight">Configurações</h1>

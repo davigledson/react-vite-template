@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { Navigate, Outlet } from 'react-router'
 
-import { useAuth } from '@/hooks/useAuth'
-import type { UserRole } from '@/services/auth.service'
+import type { UserRole } from '@/features/auth/session'
+import { useAuth } from '@/features/auth/useAuth'
 
 interface ProtectedRouteProps {
   role?: UserRole

@@ -8,7 +8,7 @@ const stats = [
   { label: 'Receita do mês', value: 'R$ 12.430' },
 ]
 
-export function AdminDashboardPage() {
+export default function AdminDashboardPage() {
   return (
     <section>
       <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>

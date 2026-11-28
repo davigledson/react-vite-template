@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { describe, expect, it } from 'vitest'
 
 import { usePost } from '@/features/posts/usePost'
-import { postFixture } from '@/test/msw/handlers'
+import { postFixture } from '@/mocks/handlers'
 
 function createWrapper() {
   const queryClient = new QueryClient({

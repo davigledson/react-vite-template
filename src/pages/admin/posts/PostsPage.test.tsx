@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 
+import { postsFixture } from '@/mocks/handlers'
+import { server } from '@/mocks/server'
 import PostsPage from '@/pages/admin/posts/PostsPage'
-import { postsFixture } from '@/test/msw/handlers'
-import { server } from '@/test/msw/server'
 import { renderWithProviders } from '@/test/render'
 
 describe('PostsPage', () => {

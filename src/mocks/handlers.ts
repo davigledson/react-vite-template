@@ -14,6 +14,7 @@ export const postsFixture: PostFixture[] = Array.from({ length: 10 }, (_, index)
 
 export const postFixture = postsFixture[0] as PostFixture
 
+// modules: fixtures
 export const handlers = [
   http.get('*/posts', () => HttpResponse.json(postsFixture)),
   http.get('*/posts/:id', ({ params }) => {
@@ -23,4 +24,5 @@ export const handlers = [
       ? HttpResponse.json(post)
       : HttpResponse.json({ title: 'Post não encontrado' }, { status: 404 })
   }),
+  // modules: handlers
 ]

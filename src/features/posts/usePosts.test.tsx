@@ -6,8 +6,8 @@ import { describe, expect, it } from 'vitest'
 
 import { usePosts } from '@/features/posts/usePosts'
 import { isApiError } from '@/lib/api'
-import { postsFixture } from '@/test/msw/handlers'
-import { server } from '@/test/msw/server'
+import { postsFixture } from '@/mocks/handlers'
+import { server } from '@/mocks/server'
 
 function createWrapper() {
   const queryClient = new QueryClient({

@@ -7,7 +7,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage']),
+  globalIgnores(['dist', 'coverage', 'public/mockServiceWorker.js']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -76,9 +76,20 @@ export default defineConfig([
             },
             {
               target: './src/lib',
-              from: ['./src/features', './src/pages', './src/components'],
-              message: 'lib é infraestrutura genérica, sem domínio nem UI.',
+              from: ['./src/features', './src/pages', './src/components', './src/mocks'],
+              message: 'lib é infraestrutura genérica, sem domínio, UI ou mocks.',
             },
+            {
+              target: './src/components',
+              from: './src/mocks',
+              message: 'components não importa mocks.',
+            },
+            {
+              target: './src/routes',
+              from: './src/mocks',
+              message: 'routes não importa mocks.',
+            },
+            // modules: novas zonas entram aqui
           ],
         },
       ],
